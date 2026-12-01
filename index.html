@@ -696,18 +696,22 @@
       return 'Official 1x';
     }
 
+    let serverSyncInFlight = false, lastServerSync = 0;
     window.syncOfficialServers = async function(manual = false) {
+      if (serverSyncInFlight || (!manual && (document.hidden || Date.now() - lastServerSync < 60000))) return;
+      serverSyncInFlight = true;
+      try {
       const pill = document.getElementById('live-status-pill');
       if (pill) {
         pill.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
         pill.textContent = '⏳ Conectando con Railway...';
       }
 
-      const railwayApiUrl = 'https://bot-ark-production-a0afb716.up.railway.app/api/servers';
+      const railwayApiUrl = 'https://bot-ark-production-a0afb716.up.railway.app/api/servers?compact=1';
 
       let jsonArray = null;
       try {
-        const res = await fetch(railwayApiUrl, { cache: 'no-store' });
+        const res = await fetch(railwayApiUrl, { cache: manual ? 'reload' : 'default', signal: AbortSignal.timeout(20000) });
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) {
@@ -719,6 +723,7 @@
       }
 
       if (jsonArray) {
+        lastServerSync = Date.now();
         officialServersMap = {};
         jsonArray.forEach(s => {
           const sName = String(s.Name || s.SessionName || s.name || '');
@@ -749,6 +754,7 @@
       renderQuickTrackedList();
       window.selectTribe(currentTribe,{preserveServer:true});
       document.dispatchEvent(new CustomEvent('raptor-servers-updated',{detail:{available:Boolean(jsonArray),servers:jsonArray||[]}}));
+      } finally { serverSyncInFlight = false; }
     };
 
     function renderPills(containerId, list, colorClasses) {
@@ -922,6 +928,7 @@
       window.selectTribe('boom_evil');
       window.syncOfficialServers(false);
       setInterval(() => window.syncOfficialServers(false), 60000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) window.syncOfficialServers(false); });
     });
   </script>
   <script src="interactive-map.js?v=20261118-3"></script>
