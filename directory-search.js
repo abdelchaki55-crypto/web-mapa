@@ -59,10 +59,10 @@
       const unique=new Map();
       for(const source of event.detail.servers||[]){
         const name=String(source.Name||source.SessionName||source.name||''),upper=name.toUpperCase();
-        if(!upper.includes('-PVP-')||['SMALLTRIBES','CONSOLES','ARKPOCALYPSE','MODDED','CLUBARK','BEGINNER','ISOLATED'].some(t=>upper.includes(t)))continue;
-        const match=name.match(/(\d+)(?:\s*-\s*\(v[^)]+\))?$/);if(!match)continue;
+        if(!window.RaptorOfficialPopulation.eligible(source))continue;
+        const id=window.RaptorOfficialPopulation.serverId(source);if(!id)continue;
         const stamp=Number(source.LastUpdated);
-        unique.set(match[1],{id:match[1],name,players:Number(source.NumPlayers??source.players??NaN),capacity:Number(source.MaxPlayers??source.maxPlayers??NaN),updated:Number.isFinite(stamp)&&stamp>0?stamp*1000:0});
+        unique.set(id,{id,name,players:Number(source.NumPlayers??source.players??NaN),capacity:Number(source.MaxPlayers??source.maxPlayers??NaN),updated:Number.isFinite(stamp)&&stamp>0?stamp*1000:0});
       }
       servers=[...unique.values()];
     }
