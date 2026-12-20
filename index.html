@@ -86,8 +86,8 @@
   <link rel="icon" href="favicon.ico?v=20261117" sizes="any" />
   <link rel="icon" href="favicon-32.png?v=20261117" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261117" />
-<link rel="stylesheet" href="community.css?v=20261118-1" /><link rel="stylesheet" href="directory-search.css?v=20261118-1" /><link rel="stylesheet" href="map-interactions.css?v=20261118-1" /><script src="site-analytics.js?v=20261123-1" defer></script><link rel="stylesheet" href="tribe-people.css?v=20261124-1" /><link rel="stylesheet" href="holiday.css?v=20261128-1"><script src="holiday.js?v=20261128-1" defer></script></head>
-<body class="">
+<link rel="stylesheet" href="community.css?v=20261118-1" /><link rel="stylesheet" href="directory-search.css?v=20261118-1" /><link rel="stylesheet" href="map-interactions.css?v=20261118-1" /><script src="site-analytics.js?v=20261123-1" defer></script><link rel="stylesheet" href="tribe-people.css?v=20261124-1" /><link rel="stylesheet" href="holiday.css?v=20261128-1"><script src="holiday.js?v=20261128-1" defer></script><link rel="stylesheet" href="command-center.css?v=1"><script src="command-center.js?v=1" defer></script></head>
+<body class="command-site ">
 
   <!-- Top Control Bar -->
   <header class="topbar px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5 z-20">
@@ -98,21 +98,21 @@
       </div>
       <div>
         <div class="flex flex-wrap items-center gap-2">
-          <h1 class="font-black text-sm sm:text-base tracking-wide uppercase">Raptor News — ARK Official x1 Tribe Intelligence Map</h1>
+          <h1 class="font-black text-sm sm:text-base tracking-wide uppercase">RAPTOR NEWS</h1>
           <span id="live-status-pill" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
-            ⏳ Connecting Railway API...
+            Connecting to live servers…
           </span>
           <span id="global-x1-players" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30">
             Active Players (0)
           </span>
         </div>
-        <p class="text-[11px]" style="color: var(--text-muted);">DISCORD.GG/RAPTORNEWS • Select any tribe below to view server status & real-time population</p>
+        <p class="text-[11px]" style="color: var(--text-muted);">ARK Official 1x PvP Community</p>
       </div>
     </div>
 
     <div class="flex flex-wrap items-center gap-1.5">
       <button onclick="window.syncOfficialServers(true)" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition">
-        🟢 Refresh Railway
+        ↻ Refresh servers
       </button>
       <button id="btn-theme" onclick="window.toggleTheme()" class="ui-card px-3 py-1.5 rounded-lg text-xs font-bold hover:border-amber-400 transition">
         ☀️ Light Mode
@@ -195,7 +195,7 @@
       <!-- Column 2 (4 cols) -->
       <div id="tribe-servers-card" class="lg:col-span-3 ui-card rounded-2xl p-4 flex flex-col">
         <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b" style="border-color: var(--border-ui);">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">📡 Official Servers (Railway Live)</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Official Servers · Live</span>
         </div>
 
         

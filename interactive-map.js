@@ -39,12 +39,12 @@ const MAP_NODES = [{"id": "bvs", "x": 13.0714, "y": 5.7143, "size": 4.7143}, {"i
   function showDetails(id) {
     window.selectTribe(id);
     if (document.body.classList.contains('screenshot-mode')) window.toggleBottomPanel();
-    const panel = document.querySelector('.bottom-panel');
+    const panel = document.getElementById('tribe-details-card');
     panel.classList.add('map-detail-focus');
     const heading = document.getElementById('ui-tribe-name');
     heading.tabIndex = -1;
     heading.focus({preventScroll:true});
-    panel.scrollIntoView({behavior:motion(),block:'start'});
+    if (panel.getBoundingClientRect().top < 80 || panel.getBoundingClientRect().top > innerHeight - 100) panel.scrollIntoView({behavior:motion(),block:'start'});
   }
   document.addEventListener('DOMContentLoaded', () => {
     const layer = document.getElementById('map-hotspots');
