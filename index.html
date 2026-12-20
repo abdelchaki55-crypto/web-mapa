@@ -86,7 +86,7 @@
   <link rel="icon" href="favicon.ico?v=20261117" sizes="any" />
   <link rel="icon" href="favicon-32.png?v=20261117" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261117" />
-<link rel="stylesheet" href="community.css?v=20261118-1" /><link rel="stylesheet" href="directory-search.css?v=20261118-1" /><link rel="stylesheet" href="map-interactions.css?v=20261118-1" /><script src="site-analytics.js?v=20261123-1" defer></script><link rel="stylesheet" href="tribe-people.css?v=20261124-1" /><link rel="stylesheet" href="holiday.css?v=20261128-1"><script src="holiday.js?v=20261128-1" defer></script><link rel="stylesheet" href="command-center.css?v=1"><script src="command-center.js?v=1" defer></script></head>
+<link rel="stylesheet" href="community.css?v=20261118-1" /><link rel="stylesheet" href="directory-search.css?v=20261118-1" /><link rel="stylesheet" href="map-interactions.css?v=20261118-1" /><script src="site-analytics.js?v=20261123-1" defer></script><link rel="stylesheet" href="tribe-people.css?v=20261124-1" /><link rel="stylesheet" href="holiday.css?v=20261128-1"><script src="holiday.js?v=20261128-1" defer></script><link rel="stylesheet" href="command-center.css?v=2"><script src="command-center.js?v=2" defer></script></head>
 <body class="command-site ">
 
   <!-- Top Control Bar -->
@@ -822,7 +822,8 @@
           const p = match.NumPlayers;
           const m = match.MaxPlayers;
           const pct = m > 0 ? Math.min(100, Math.round((p / m) * 100)) : 0;
-          const isCapped = p >= 68;
+          const isCapped = p >= m && m > 0;
+          const isHighPop = p > 60;
           const fullName = match.name;
           const mapName = extractMapLabel(fullName);
           totalPlayers += p;
@@ -830,14 +831,14 @@
           liveFound++;
 
           return `
-            <div class="p-2.5 rounded-lg bg-slate-900/80 border ${isCapped ? 'border-red-500/60' : (isUncertain ? 'border-amber-500/60' : 'border-slate-700/80')} space-y-1.5">
+            <div class="p-2.5 rounded-lg bg-slate-900/80 border ${isCapped ? 'border-red-500/60' : (isUncertain ? 'border-amber-500/60' : 'border-slate-700/80')} space-y-1.5 ${isHighPop ? 'command-server-high' : ''}">
               <div class="flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="text-xs font-black text-white">#${cleanNum}</span>
                     <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">${mapName}</span>
                     ${isUncertain ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300">UNCONFIRMED</span>' : ''}
-                    ${isCapped ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-red-500/25 text-red-400">CAPPED</span>' : ''}
+                    ${isCapped ? '<span class="command-pop-badge is-full">CAPPED</span>' : (isHighPop ? '<span class="command-pop-badge">⚠ HIGH POP</span>' : '')}
                   </div>
                   <p class="text-[10px] text-slate-400 truncate mt-0.5" title="${fullName}">${fullName}</p>
                 </div>
@@ -950,7 +951,7 @@
   <section class="community-invite"><h2>Join the Raptor News community</h2><p>ARK news, tribe updates and the community on Discord.</p><a href="https://discord.gg/raptornews" target="_blank" rel="noopener noreferrer">Join our Discord ↗</a></section>
   <section class="owner-contact"><h2>Owner · Discord contact</h2><a href="https://discord.com/users/734900663112171580" target="_blank" rel="noopener noreferrer">@kiddjr ↗</a><p class="owner-id">Discord ID: 734900663112171580</p></section>
 <nav aria-label="Legal" style="display:flex;gap:16px;flex-wrap:wrap"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></nav></footer>
-<script src="directory-search.js?v=20261118-1"></script><script src="tribe-people.js?v=20261124-1"></script></body>
+<script src="directory-search.js?v=command-v2"></script><script src="tribe-people.js?v=20261124-1"></script></body>
 </html>
 
 

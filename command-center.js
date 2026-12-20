@@ -24,6 +24,23 @@
       for(const id of ['live-status-pill','global-x1-players']){const el=document.getElementById(id);if(el)heading.lastElementChild.append(el);}
       main.prepend(heading);
       const grid=document.createElement('div');grid.className='command-dashboard';const column=document.createElement('div');column.className='command-map-column';const rail=document.createElement('aside');rail.className='command-rail';rail.setAttribute('aria-label','Selected tribe and servers');main.append(grid);grid.append(column,rail);column.append(map);rail.append(details,servers);
+      const online=document.createElement('section');online.className='command-online-card';online.setAttribute('aria-label','Players online across tracked servers');
+      online.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="4"/><circle cx="6" cy="12" r="3"/><circle cx="26" cy="12" r="3"/><path d="M9 28v-6a7 7 0 0 1 14 0v6H9ZM1 27v-5a5 5 0 0 1 7-5v10H1Zm23 0V17a5 5 0 0 1 7 5v5h-7Z"/></svg><div><h2>Current Online</h2><strong id="command-online-value">—</strong><p>Tracked 1x servers</p><small id="command-online-status">Waiting for live data</small></div>';
+      const alerts=document.createElement('section');alerts.className='command-pop-alerts';alerts.hidden=true;alerts.setAttribute('aria-label','High population alerts');
+      alerts.innerHTML='<h2>⚠ High population</h2><p>Tracked servers above 60 players</p><div class="command-alert-list" aria-live="polite"></div>';
+      rail.prepend(online,alerts);
+      document.addEventListener('raptor-servers-updated',e=>{
+        const available=e.detail?.available,value=online.querySelector('strong'),status=online.querySelector('small');
+        if(!available){online.classList.add('data-delayed');status.textContent='Live update unavailable';alerts.hidden=true;return;}
+        online.classList.remove('data-delayed');
+        const tracked=new Set(Object.keys(TRIBE_DB).flatMap(id=>getTribeServers(id).map(raw=>parseServerToken(raw).cleanNum)));
+        const records=new Map();
+        for(const row of e.detail.servers||[]){const match=String(row.Name||row.SessionName||'').match(/(\d{3,5})(?:\s*-\s*\(v[^)]+\))?$/);if(match&&tracked.has(match[1])&&Number.isFinite(Number(row.NumPlayers)))records.set(match[1],row);}
+        value.textContent=new Intl.NumberFormat().format([...records.values()].reduce((sum,r)=>sum+Math.max(0,Number(r.NumPlayers)),0));status.textContent='Live · '+records.size+' unique servers';
+        const high=[...records].filter(([,r])=>Number(r.NumPlayers)>60).sort((a,b)=>Number(b[1].NumPlayers)-Number(a[1].NumPlayers));
+        const list=alerts.querySelector('.command-alert-list');list.replaceChildren();alerts.hidden=!high.length;
+        for(const [id,row] of high){const button=document.createElement('button');button.type='button';button.className=Number(row.NumPlayers)>=Number(row.MaxPlayers||70)?'is-full':'';const name=document.createElement('strong');name.textContent='#'+id;const count=document.createElement('span');count.textContent=row.NumPlayers+'/'+(row.MaxPlayers||70);button.append(name,count);button.setAttribute('aria-label',`Find server ${id}, ${count.textContent} players`);button.addEventListener('click',()=>{const search=document.getElementById('map-search');search.value=id;search.dispatchEvent(new Event('input',{bubbles:true}));search.focus({preventScroll:true});search.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});});list.append(button);}
+      });
       const history=document.querySelector('.server-history');if(history)column.append(history);
       document.getElementById('quick-tracked-list')?.addEventListener('click',e=>{if(e.target.closest('button'))requestAnimationFrame(()=>details.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));});
       const search=document.getElementById('map-search');if(search)search.placeholder='Search tribe or server…';

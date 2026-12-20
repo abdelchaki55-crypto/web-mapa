@@ -4,7 +4,7 @@
   const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
   let servers=[],loaded=false,available=false,selected='',mode='all',input,results,detail;
   function associations(id){return Object.entries(TRIBE_DB).filter(([key])=>getTribeServers(key).some(raw=>parseServerToken(raw).cleanNum===id));}
-  function population(server){return Number.isFinite(server.players)&&server.players>=0&&Number.isFinite(server.capacity)&&server.capacity>0?`${server.players} / ${server.capacity} online`:'Population unavailable';}
+  function population(server){return Number.isFinite(server.players)&&server.players>=0&&Number.isFinite(server.capacity)&&server.capacity>0?`${server.players} / ${server.capacity} online${server.players>60 ? ' · ⚠ High population' : ''}`:'Population unavailable';}
   function tribeButton(id,tribe){
     const button=el('button',undefined,'directory-result directory-tribe');button.type='button';
     if(tribe.logo){const image=el('img');image.src=tribe.logo;image.alt='';image.addEventListener('error',()=>image.remove(),{once:true});button.append(image);}
