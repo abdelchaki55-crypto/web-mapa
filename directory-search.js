@@ -33,7 +33,8 @@
     const query=normal(raw);results.replaceChildren();results.hidden=!query;
     if(!query){window.RaptorMap?.highlight([]);return;}
     const numeric=/^\d+$/.test(query),serverQuery=numeric?String(Number(query)):query;
-    const tribes=Object.entries(TRIBE_DB).filter(([id,t])=>normal(`${t.name} ${t.alias||''} ${id}`).includes(query));
+    const matches=Object.entries(TRIBE_DB).filter(([id,t])=>normal(`${t.name} ${t.alias||''} ${id}`).includes(query));
+    const tribes=[...new Map(matches.flatMap(([id,t])=>t.status==='merged'?(t.mergedInto||[]).filter(key=>TRIBE_DB[key]).map(key=>[key,TRIBE_DB[key]]):[[id,t]])).entries()];
     const found=servers.filter(s=>numeric?s.id.includes(serverQuery):normal(s.name).includes(query)).sort((a,b)=>(b.id===serverQuery)-(a.id===serverQuery)||Number(a.id)-Number(b.id));
     window.RaptorMap?.highlight(tribes.map(([id])=>id));
     function section(title,items,build){

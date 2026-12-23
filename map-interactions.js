@@ -45,6 +45,7 @@
   }
   function render(map,nodes,edges){
     clear();if(map.geometry_status==='pending')return;
+    for(const node of nodes)if(node.group&&Array.isArray(node.members))groups[node.id]=node.members.filter(id=>TRIBE_DB[id]);
     if(!info){info=el('div');info.className='map-relation-info';info.hidden=true;info.setAttribute('aria-live','polite');document.getElementById('map-viewport').before(info);}
     layer=document.createElementNS(NS,'svg');layer.id='map-line-targets';layer.setAttribute('viewBox',`0 0 ${map.width} ${map.height}`);layer.setAttribute('preserveAspectRatio','none');layer.setAttribute('aria-label','Relationships drawn in the map');
     // Unknown images only use explicit endpoint geometry; no center-to-group guesses.

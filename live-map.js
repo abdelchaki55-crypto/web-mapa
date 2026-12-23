@@ -62,7 +62,9 @@
           tribe.allies=[];tribe.friendly=[];tribe.enemies=[];
         }
         for(const edge of newEdges)for(const [id,other] of [[edge.from,edge.to],[edge.to,edge.from]]){
-          const tribe=TRIBE_DB[id],target=newNodes.find(n=>n.id===other);if(tribe&&target)tribe[{ally:'allies',friendly:'friendly',enemy:'enemies'}[edge.type]].push(target.name+(edge.qualifier?' ('+edge.qualifier+')':''));
+          const sourceNode=newNodes.find(n=>n.id===id),target=newNodes.find(n=>n.id===other);
+          const members=sourceNode?.group&&Array.isArray(sourceNode.members)?sourceNode.members:[id];
+          for(const member of members){const tribe=TRIBE_DB[member];if(tribe&&target)tribe[{ally:'allies',friendly:'friendly',enemy:'enemies'}[edge.type]].push(target.name+(edge.qualifier?' ('+edge.qualifier+')':''));}
         }
         const mapped=new Set(newNodes.filter(n=>!n.group).map(n=>n.id));
         Object.entries(TRIBE_DB).forEach(([id,t])=>{if(!mapped.has(id)){t.offMap=true;t.allies=[];t.friendly=[];t.enemies=[];t.bloc='Not present in latest map';}});
